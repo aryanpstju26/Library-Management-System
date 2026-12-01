@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Athenaeum inventory management — add, edit and archive books with validated stock counts.">
+  <title>Inventory Management · Athenaeum Library</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body data-page="inventory">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="app-frame">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content" id="content">
+        <div class="page-head">
+          <div>
+            <div class="page-eyebrow">Collection</div>
+            <h1 class="page-title">Inventory Management</h1>
+            <p class="page-sub">Librarian-only stock control. ISBNs are unique, availability is reconciled against active loans, and archiving is blocked while copies are out.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline-soft" id="exportInventory"><i class="bi bi-download"></i>Export CSV</button>
+            <button type="button" class="btn btn-brand" id="addBookBtnTop"><i class="bi bi-plus-lg"></i>Add new book</button>
+          </div>
+        </div>
+
+        <div class="toolbar" role="search" aria-label="Inventory filters">
+          <div class="search-field input-icon">
+            <i class="bi bi-search"></i>
+            <label class="sr-only" for="inventorySearch">Search inventory</label>
+            <input type="search" class="form-control" id="inventorySearch" placeholder="Search title, author, ISBN…" autocomplete="off">
+          </div>
+
+          <label class="sr-only" for="inventoryCategory">Filter by category</label>
+          <select class="form-select" id="inventoryCategory">
+            <option value="all">All categories</option>
+          </select>
+
+          <label class="sr-only" for="inventoryStatus">Filter by availability</label>
+          <select class="form-select" id="inventoryStatus">
+            <option value="all">All statuses</option>
+            <option value="available">Available</option>
+            <option value="low">Low stock</option>
+            <option value="unavailable">Unavailable</option>
+            <option value="archived">Archived</option>
+          </select>
+
+          <label class="sr-only" for="inventorySort">Sort inventory</label>
+          <select class="form-select" id="inventorySort">
+            <option value="title-asc">Title A–Z</option>
+            <option value="author-asc">Author A–Z</option>
+            <option value="total-desc">Most copies</option>
+            <option value="available-asc">Least available</option>
+            <option value="added-desc">Recently added</option>
+          </select>
+
+          <div class="form-check form-switch d-flex align-items-center gap-2 mb-0 ms-1">
+            <input class="form-check-input" type="checkbox" role="switch" id="showArchived">
+            <label class="form-check-label" for="showArchived">Archived</label>
+          </div>
+
+          <button type="button" class="btn btn-ghost" id="resetInventoryFilters"><i class="bi bi-arrow-counterclockwise"></i>Reset</button>
+
+          <div class="result-count" id="inventoryCount" aria-live="polite"></div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="scroll-x-hint"><i class="bi bi-arrow-left-right"></i> Scroll horizontally to see every column</div>
+          <div class="table-scroll">
+            <table class="table-modern">
+              <thead>
+                <tr>
+                  <th scope="col">Book</th>
+                  <th scope="col">ISBN</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Available</th>
+                  <th scope="col">On loan</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="inventoryEmpty" class="d-none mt-3"></div>
+
+        <div class="notice info mt-3">
+          <i class="bi bi-shield-check"></i>
+          <div><strong>Stock rules enforced:</strong> available copies cannot exceed total minus copies on loan, totals cannot drop below active loans, ISBNs must be unique, and duplicate or negative copy counts are rejected.</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / edit book modal -->
+  <div class="modal fade" id="bookModal" tabindex="-1" aria-labelledby="bookModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <form class="modal-content" id="bookForm" novalidate>
+        <div class="modal-header">
+          <div class="modal-ico teal"><i class="bi bi-journal-plus"></i></div>
+          <div>
+            <div class="modal-title" id="bookModalTitle">Add a new book</div>
+            <div class="modal-sub" id="bookModalSub">Create a catalogue record and set the initial stock.</div>
+          </div>
+          <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <input type="hidden" name="bookId" id="bookId">
+
+          <div class="form-grid-2">
+            <div>
+              <label class="form-label" for="bookTitle">Book title <span class="req">*</span></label>
+              <input type="text" class="form-control" id="bookTitle" name="title" maxlength="140" placeholder="e.g. The Midnight Library" autocomplete="off">
+              <div class="field-error" id="err-title"></div>
+            </div>
+
+            <div>
+              <label class="form-label" for="bookAuthor">Author <span class="req">*</span></label>
+              <input type="text" class="form-control" id="bookAuthor" name="author" maxlength="80" placeholder="e.g. Matt Haig" autocomplete="off">
+              <div class="field-error" id="err-author"></div>
+            </div>
+
+            <div>
+              <label class="form-label" for="bookIsbn">ISBN <span class="req">*</span></label>
+              <input type="text" class="form-control" id="bookIsbn" name="isbn" inputmode="numeric" placeholder="9781786892737" autocomplete="off">
+              <div class="field-error" id="err-isbn"></div>
+              <div class="form-hint">ISBN-10 or ISBN-13. Hyphens and spaces are ignored.</div>
+            </div>
+
+            <div>
+              <label class="form-label" for="bookCategory">Category <span class="req">*</span></label>
+              <select class="form-select" id="bookCategory" name="category">
+                <option value="">Select a category…</option>
+              </select>
+              <div class="field-error" id="err-category"></div>
+            </div>
+
+            <div>
+              <label class="form-label" for="bookTotal">Total copies <span class="req">*</span></label>
+              <input type="number" class="form-control" id="bookTotal" name="totalCopies" min="0" max="999" step="1" placeholder="1">
+              <div class="field-error" id="err-totalCopies"></div>
+              <div class="form-hint" id="totalHint">Total physical copies owned by the library.</div>
+            </div>
+
+            <div>
+              <label class="form-label" for="bookAvailable">Available copies <span class="req">*</span></label>
+              <input type="number" class="form-control" id="bookAvailable" name="availableCopies" min="0" max="999" step="1" placeholder="1">
+              <div class="field-error" id="err-availableCopies"></div>
+              <div class="form-hint" id="availableHint">Copies ready to borrow right now.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-soft" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-brand" id="bookSubmit"><i class="bi bi-plus-lg"></i>Add book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/util.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/sample-data.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/permissions.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/books.js"></script>
+  <script src="../js/students.js"></script>
+  <script src="../js/loans.js"></script>
+  <script src="../js/filters.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/inventory.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

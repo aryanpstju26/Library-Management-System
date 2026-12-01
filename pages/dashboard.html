@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Athenaeum Library OS dashboard — live circulation, inventory and overdue overview.">
+  <title>Dashboard · Athenaeum Library</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body data-page="dashboard">
+  <a href="#dashboardRoot" class="sr-only">Skip to dashboard content</a>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="app-frame">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content" id="content">
+        <div id="dashboardRoot">
+          <div class="section-card"><div class="section-body">
+            <div class="skeleton" style="height:120px;border-radius:18px"></div>
+          </div></div>
+        </div>
+
+        <noscript>
+          <div class="notice danger mt-3">
+            <i class="bi bi-exclamation-octagon"></i>
+            <div><strong>JavaScript is disabled.</strong> Athenaeum is a client-side application and needs JavaScript to render the dashboard and manage library data.</div>
+          </div>
+        </noscript>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/util.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/sample-data.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/permissions.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/books.js"></script>
+  <script src="../js/students.js"></script>
+  <script src="../js/loans.js"></script>
+  <script src="../js/filters.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
