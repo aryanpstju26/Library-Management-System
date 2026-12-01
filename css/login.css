@@ -1,0 +1,369 @@
+/* ==========================================================================
+   Athenaeum — sign-in screen
+   Reuses the landing backdrop and card, adding the login form controls.
+   ========================================================================== */
+
+.login-grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  padding: 36px 0;
+}
+
+.login-aside .landing-lede { margin-bottom: 0; }
+
+/* Demo account cards ------------------------------------------------------ */
+.demo-accounts {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+  max-width: 470px;
+}
+
+.demo-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.demo-account .da-ico {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 16px;
+  background: rgba(99, 102, 241, 0.22);
+  color: #a5b4fc;
+}
+
+.demo-account .da-ico.student {
+  background: rgba(20, 184, 166, 0.16);
+  color: #5eead4;
+}
+
+.demo-account .da-body {
+  min-width: 0;
+  flex: 1;
+  line-height: 1.35;
+}
+
+.demo-account .da-title {
+  display: block;
+  font-size: 12.2px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.demo-account .da-creds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: #71809a;
+}
+
+.demo-account .da-creds code {
+  font-family: var(--font);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #5eead4;
+  background: rgba(20, 184, 166, 0.12);
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+.demo-account .da-note {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.2px;
+  color: #8291aa;
+}
+
+.demo-account .da-use {
+  flex: 0 0 auto;
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  background: rgba(20, 184, 166, 0.12);
+  color: #99f6e4;
+  font-size: 10.4px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 8px;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.demo-account .da-use:hover { background: rgba(20, 184, 166, 0.24); color: #fff; }
+
+/* Login card -------------------------------------------------------------- */
+.login-card {
+  width: 100%;
+  max-width: 456px;
+  margin-left: auto;
+}
+
+.login-card .entry-sub { margin-bottom: 18px; }
+
+.login-session {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid #99f6e4;
+  background: var(--teal-100);
+  color: #115e59;
+  font-size: 11.6px;
+  line-height: 1.4;
+}
+
+.login-session[hidden] { display: none; }
+.login-session > i { font-size: 17px; flex: 0 0 auto; }
+.login-session > div:first-of-type { min-width: 0; }
+.login-session strong { display: block; font-size: 12px; color: #134e4a; }
+.login-session span { display: block; color: #0f766e; }
+.login-session .ls-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.login-role {
+  border: 0;
+  padding: 0;
+  margin: 0 0 14px;
+  min-width: 0;
+}
+
+.login-role legend {
+  float: none;
+  width: auto;
+  font-size: 11.5px;
+  margin-bottom: 7px;
+}
+
+.role-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--offwhite);
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.role-tabs.is-invalid {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.12);
+}
+
+.role-tab {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+
+.role-tab input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.role-tab span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 8px 6px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  text-align: center;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.role-tab span i { font-size: 16px; }
+.role-tab b { font-size: 12.6px; font-weight: 700; color: var(--ink-soft); line-height: 1.2; }
+.role-tab small { font-size: 10px; font-weight: 600; color: var(--muted-light); }
+
+.role-tab input:checked + span {
+  background: #fff;
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  color: var(--indigo);
+}
+.role-tab input:checked + span b { color: var(--ink); }
+.role-tab input:focus-visible + span {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.login-field { margin-bottom: 14px; }
+
+.input-shell { position: relative; }
+
+.input-shell > i {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-light);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.input-shell .form-control {
+  height: 46px;
+  padding-left: 38px;
+  padding-right: 42px;
+  font-size: 13px;
+}
+
+.login-alert {
+  margin-bottom: 14px;
+  font-size: 12px;
+  padding: 11px 13px;
+}
+
+.login-alert[hidden] { display: none; }
+
+.login-submit {
+  height: 46px;
+  font-size: 13.4px;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted-light);
+  font-size: 14px;
+}
+.pw-toggle:hover { color: var(--indigo); background: var(--offwhite); }
+
+.demo-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 10.6px;
+  color: var(--muted-light);
+}
+
+.demo-hint > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.demo-pill {
+  border: 1px solid var(--line);
+  background: var(--offwhite);
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 99px;
+  transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background 0.18s var(--ease);
+}
+.demo-pill:hover { border-color: var(--lavender-deep); background: #fff; color: var(--indigo); }
+
+.login-card .entry-foot { margin-top: 14px; padding-top: 14px; }
+
+/* Sign-up ----------------------------------------------------------------- */
+.signup-card { max-width: 500px; }
+
+.login-alt {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 11.8px;
+  color: var(--muted);
+}
+
+.login-alt a {
+  font-weight: 700;
+  color: var(--indigo);
+  text-decoration: none;
+}
+.login-alt a:hover { color: var(--teal-600); text-decoration: underline; }
+
+.signup-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 11px;
+  background: var(--offwhite);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.signup-note[hidden] { display: none; }
+.signup-note i { color: var(--teal-600); font-size: 13px; margin-top: 1px; }
+
+@media (max-width: 991.98px) {
+  .login-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 0 30px;
+  }
+
+  .login-card {
+    order: -1;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .login-aside {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .login-aside h1 { max-width: 22ch; font-size: clamp(1.75rem, 5vw, 2.4rem); }
+  .demo-accounts { max-width: none; margin-top: 18px; }
+}
+
+@media (max-width: 575.98px) {
+  .login-grid { padding: 16px 0 22px; gap: 18px; }
+  .login-card { border-radius: 20px; }
+  .login-aside h1 { font-size: 1.75rem; }
+  .login-aside .landing-lede { font-size: 12.6px; }
+  .login-session { flex-wrap: wrap; }
+  .login-session .ls-actions { margin-left: 27px; }
+  .demo-account { padding: 10px 11px; }
+  .demo-account .da-note { display: none; }
+}
