@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a librarian or student account for Athenaeum Library OS.">
+  <title>Create account · Athenaeum Library</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body class="landing login">
+  <main class="landing-wrap login-wrap">
+    <header class="landing-brand">
+      <div class="brand-mark"><i class="bi bi-book-half" aria-hidden="true"></i></div>
+      <div class="brand-text">
+        <div class="brand-name">Athenaeum</div>
+        <div class="brand-sub">Library OS · Create account</div>
+      </div>
+    </header>
+
+    <div class="login-grid">
+      <section class="login-aside" aria-labelledby="signup-title">
+        <span class="landing-eyebrow"><i class="bi bi-person-plus"></i>New membership</span>
+        <h1 id="signup-title">Join <span class="accent">the stacks.</span></h1>
+        <p class="landing-lede">
+          Create a librarian or student account with your own name, username and password.
+          The account is saved in this browser, so you can sign out and sign back in with it at any time.
+        </p>
+
+        <ul class="landing-features">
+          <li><i class="bi bi-check2-circle"></i><span><b>Pick your role</b>Librarian for the full desk, student for a personal portal.</span></li>
+          <li><i class="bi bi-check2-circle"></i><span><b>Your own login</b>Your name, a unique username and a password you choose.</span></li>
+          <li><i class="bi bi-check2-circle"></i><span><b>Student record included</b>New students get an ID and an empty borrowing list.</span></li>
+          <li><i class="bi bi-check2-circle"></i><span><b>Stored locally</b>Accounts live in this browser's localStorage only.</span></li>
+        </ul>
+
+        <div class="landing-tech">
+          <span>Name</span><span>Username</span><span>Password</span><span>Role</span>
+        </div>
+      </section>
+
+      <section class="entry-card login-card signup-card" aria-labelledby="create-title">
+        <span class="entry-eyebrow"><i class="bi bi-person-plus"></i>Registration</span>
+        <h2 id="create-title">Create your account</h2>
+        <p class="entry-sub">Fill in your details, then sign in with the username and password you choose.</p>
+
+        <form id="signupForm" novalidate>
+          <fieldset class="login-role">
+            <legend class="form-label">Account type</legend>
+            <div class="role-tabs" id="roleTabs">
+              <label class="role-tab">
+                <input type="radio" name="role" value="librarian" checked>
+                <span><i class="bi bi-person-badge" aria-hidden="true"></i><b>Librarian</b><small>Staff access</small></span>
+              </label>
+              <label class="role-tab">
+                <input type="radio" name="role" value="student">
+                <span><i class="bi bi-mortarboard" aria-hidden="true"></i><b>Student</b><small>Personal access</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="login-field">
+            <label class="form-label" for="signupName">Full name</label>
+            <div class="input-shell">
+              <i class="bi bi-person-vcard" aria-hidden="true"></i>
+              <input class="form-control" id="signupName" name="name" type="text"
+                     autocomplete="name" placeholder="Jordan Lee" autofocus required>
+            </div>
+          </div>
+
+          <div class="login-field">
+            <label class="form-label" for="signupUsername">Username</label>
+            <div class="input-shell">
+              <i class="bi bi-at" aria-hidden="true"></i>
+              <input class="form-control" id="signupUsername" name="username" type="text"
+                     autocomplete="username" placeholder="jordan.lee" required>
+            </div>
+            <div class="form-hint">3–40 letters, numbers, dots, dashes, underscores or @. Used to sign in.</div>
+          </div>
+
+          <div class="signup-note" id="studentNote" hidden>
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <span>A student ID and an empty library record will be created for you automatically.</span>
+          </div>
+
+          <div class="login-field">
+            <label class="form-label" for="signupPassword">Password</label>
+            <div class="input-shell">
+              <i class="bi bi-lock" aria-hidden="true"></i>
+              <input class="form-control" id="signupPassword" name="password" type="password"
+                     autocomplete="new-password" placeholder="At least 6 characters" required>
+              <button type="button" class="pw-toggle" id="passwordToggle" aria-label="Show password" aria-pressed="false">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-field">
+            <label class="form-label" for="signupConfirm">Confirm password</label>
+            <div class="input-shell">
+              <i class="bi bi-lock-fill" aria-hidden="true"></i>
+              <input class="form-control" id="signupConfirm" name="confirm" type="password"
+                     autocomplete="new-password" placeholder="Repeat your password" required>
+              <button type="button" class="pw-toggle" id="confirmToggle" aria-label="Show confirmation password" aria-pressed="false">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="notice danger login-alert" id="signupError" role="alert" hidden>
+            <i class="bi bi-exclamation-octagon" aria-hidden="true"></i>
+            <div id="signupErrorText"></div>
+          </div>
+
+          <button type="submit" class="btn btn-brand w-100 login-submit" id="signupSubmit">
+            Create account <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <p class="login-alt">Already have an account? <a href="index.html">Sign in</a></p>
+
+        <div class="entry-foot">
+          <i class="bi bi-shield-lock"></i>
+          <span>
+            Educational demo. Accounts are created in this browser only, with passwords stored as plain text
+            in localStorage; there is no server or production authentication.
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <footer class="landing-footer">
+      <span><i class="bi bi-book"></i> Athenaeum Library OS</span>
+      <span>·</span>
+      <span>Local demo accounts · no real personal data</span>
+      <span class="ms-auto">Librarian &amp; student access</span>
+    </footer>
+  </main>
+
+  <script src="js/util.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/permissions.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>
